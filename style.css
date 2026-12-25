@@ -21,7 +21,6 @@ a{
     overflow-wrap: break-word;
     align-self: center;
 }
-
 h2.hidden{
     position: absolute;
     top: -50px;
