@@ -13,6 +13,15 @@ a{
     overflow-wrap: break-word;
     align-self: center;
 }
+h3.text2{
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(1rem, 1vw, 1.5rem);
+    color: var(--ink);
+    font-weight: 600;
+}
 h2.hidden{
     position: absolute;
     top: -50px;
