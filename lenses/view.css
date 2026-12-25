@@ -1,0 +1,28 @@
+/* The two colors below control the text and the selected lens. */
+:root{--ink:#18202a;--accent:#264d46}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:28px 0 50px}
+header,nav,.tools{display:flex;align-items:center;justify-content:space-between}
+header{font-size:14px;border-bottom:1px solid #dee1e4;padding-bottom:20px;color:#58616a}
+a{color:var(--ink);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.055em;line-height:1.1;margin:36px 0 20px;font-weight:600}
+nav{justify-content:flex-start;gap:5px;margin-bottom:22px;flex-wrap:wrap}
+button{color:inherit;cursor:pointer;border:0;border-radius:30px;background:transparent;padding:11px 17px;font:600 14px "Segoe UI",sans-serif}
+button:hover{background:#e7ecec}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+section{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}
+#viewer,aside{border-radius:22px;overflow:hidden}
+#viewer{position:relative;min-height:clamp(430px,56vh,600px);background:radial-gradient(ellipse at 50% 45%,#fff,#ffffff)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+#status{position:absolute;top:46%;width:100%;text-align:center}
+.tools{position:absolute;bottom:10px;left:22px;right:10px;z-index:1;color:#57616a;font-size:13px}
+aside{align-self:center;border:1px solid #dfe3e6;padding:clamp(22px,3vw,38px);box-shadow:0 10px 35px #18202a09}
+small{color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:700}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.14;letter-spacing:-.04em;font-weight:600;margin:14px 0}
+p,dt{color:#505c65}p{font-size:15px}
+dl{display:grid;grid-template-columns:1fr auto;font-size:14px;margin:25px 0 0}
+dt,dd{margin:0;padding:9px 0;border-top:1px solid #e2e5e8}dd{text-align:right;font-weight:600}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:14px}#viewer{min-height:clamp(290px,88vw,440px)}main{padding-top:15px}h1{margin:20px 0 14px}nav{margin-bottom:14px}button{padding:10px 12px;font-size:13px}header{font-size:12px}}

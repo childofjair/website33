@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jair</title>
+</head>
+<body>
+    <div class="title">
+        <h3 href="">Hi, I'm Jair</h3>
+        <a href="#camera-title">Photographer</a>
+        <a href="">Front-end Web Developer</a>
+        <a href="gallery.html">Graphic Designer</a>
+        <a href="">Aspiring Electronic Engineer</a>
+    </div>
+    
+
+    <section id="camera-project" aria-labelledby="camera-title">
+        <div class="camera-pin">
+            <h2 id="camera-title">My Setup</h2>
+            <div id="stage">
+                <svg class="leaders" aria-hidden="true"></svg>
+                <span class="part-label" data-part="body" hidden>EOS R100</span>
+                <span class="part-label" data-part="adapter" hidden>EF–EOS R adapter</span>
+                <span class="part-label" data-part="lens" hidden>EF-S 24mm</span>
+                <span class="part-label" data-part="cap" hidden>Lens cap</span>
+            </div>
+            <a href="lense.html" class="camera-caption" data-part="body">Explore my Equipment</a>
+            <a href="#portfolio" class="camera-caption" data-part="adapter">Explore my portfolio</a>
+        </div>
+    </section>
+    <script defer src="camera/library.js"></script>
+    <script defer src="camera/camera.js"></script>
+
+  <section id="portfolio" aria-label="Photography portfolio">
+  <div class="scene">
+    <h2 class="hidden">Discover my work</h2>
+    <img src="front2.webp" alt="" class="box front" />
+    <img src="side777.webp" alt="" class="box side" />
+    <img src="back34.webp" alt="" class="box back" />
+
+    <a href="gallery.html#skate" aria-label="Skate photography">
+      <div class="hitbox r1-hit">
+        <img src="owen.webp" alt="" class="record r1" width="150" height="150">
+      </div>
+    </a>
+
+    <a href="gallery.html#street" aria-label="Street photography">
+      <div class="hitbox r2-hit">
+        <img src="street.webp" alt="" class="record r2" width="150" height="150">
+      </div>
+    </a>
+
+    <a href="gallery.html#robotics" aria-label="Other works">
+      <div class="hitbox r3-hit">
+        <img src="works.webp" alt="" class="record r3" width="150" height="150">
+      </div>
+    </a>
+    <a href="gallery.html#next-tag" aria-label="Other photography">
+      <div class="hitbox r4-hit">
+        <img src="next-tag.webp" alt="" class="record r4" width="150" height="150">
+      </div>
+    </a>
+
+  </div>
+  </section>
+</body>
+</html>

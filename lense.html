@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Equipment · Jair</title><link rel="stylesheet" href="lenses/view.css">
+<script defer src="camera/library.js"></script><script defer src="lenses/view.js"></script>
+</head>
+<body>
+<main>
+<header><a href="index.html#camera-project">← My setup</a></header>
+<h1>My equipment</h1>
+<nav aria-label="Choose equipment">
+<button data-model="canon-50" aria-pressed="true">Canon 50mm</button>
+<button data-model="tamron-18-270" aria-pressed="false">Tamron 18–270mm</button>
+<button data-model="tripod" aria-pressed="false">Tripod</button>
+</nav>
+<section>
+<div id="viewer"><span id="status" role="status">Loading model…</span>
+<div class="tools"><span>Drag to rotate</span><button id="reset">↺ Reset view</button></div></div>
+<!-- Edit the descriptions and specifications here. Match each article ID to its model filename. -->
+<aside aria-live="polite">
+<article id="canon-50">
+    <small>01 &nbsp; / &nbsp; Prime</small><h2>Canon EF<br>50mm f/1.8 STM</h2>
+    <p>The professional standard for portrait photography. Perfect for capturing detailed portraits with a shallow depth of field.</p>
+    <dl><dt>Maximum aperture</dt><dd>f/1.8</dd><dt>Filter size</dt><dd>49 mm</dd><dt>Weight</dt><dd>160 g</dd></dl>
+</article>
+<article id="tamron-18-270" hidden>
+    <small>02 &nbsp; / &nbsp; Superzoom</small><h2>Tamron 18–270mm<br>Di II VC PZD</h2>
+    <p>A very versatile lens to suit all of clients needs, from close-ups to distant subjects.</p>
+    <dl><dt>Maximum aperture</dt><dd>f/3.5–6.3</dd><dt>Filter size</dt><dd>62 mm</dd><dt>Weight</dt><dd>450 g</dd></dl>
+</article>
+<article id="tripod" hidden>
+    <small>03 &nbsp; / &nbsp; Tripod</small><h2>Velbon</h2>
+    <p>A reliable and sturdy tripod for stable shots.</p>
+    <dl><dt>Head</dt><dd>Pan and tilt</dd><dt>Leg locks</dt><dd>Flip levers</dd><dt>Mount</dt><dd>Quick release</dd></dl>
+</article>
+</aside>
+</section>
+</main></body></html>

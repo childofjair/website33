@@ -1,0 +1,251 @@
+
+*{
+    --corner: 20px;
+    --ink: #192130;
+    --line: #475469;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+a{
+    display:flex;
+    text-decoration: none;
+    color: inherit;
+    overflow-wrap: break-word;
+    align-self: center;
+}
+h2.hidden{
+    position: absolute;
+    top: -50px;
+    color: var(--ink);
+    left:50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-weight: 600;
+}
+.title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
+}
+/* CAMERA PROJECT
+   Change these values to style the viewer independently of the Explore bar.
+   The first margin value sets the gap below navigation. The last sets the gap below the project. */
+#camera-project {
+
+   
+    color: var(--ink);
+    /* A longer section makes the separation slower. 180svh is 1.8 screens of scrolling. */
+    --scroll-distance: 160svh;
+    min-height: calc(10svh + var(--scroll-distance));
+    width: min(940px, 94%);
+    margin: 150vh auto 3rem;
+    text-align: center;
+    
+}
+.camera-pin {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+}
+#camera-title { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; letter-spacing: -.035em; margin-bottom: 1rem; }
+/* Height follows the screen between 300px and 560px. Use a larger maximum
+   for a bigger desktop view. Change the zoom in camera/camera.js. */
+#camera-project #stage {
+    position: relative;
+    height: min(75svh, clamp(300px, 56svh, 560px));
+    background: var(--panel);
+    border-radius: var(--corner);
+    overflow: hidden;
+}
+#camera-project canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y pinch-zoom !important; }
+#camera-project canvas:active { cursor: grabbing; }
+/* Leader lines sit over the canvas. Keep the overlay transparent to dragging.
+   Edit --line and --ink above to recolor the diagram. */
+#stage .leaders, #stage .part-label {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+#stage .leaders { inset: 0; width: 100%; height: 150%; }
+.leaders path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 1px white);
+}
+.leaders circle { fill: var(--ink); stroke: white; stroke-width: 1.6; }
+#stage .part-label {
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-size: clamp(12px, 1.55vw, 16px);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    user-select: none;
+}
+@media (max-width: 480px) {
+    .title h3 { font-size: 7vw; }
+    .explore { margin-inline: 0; --collapsed-width: 23vw; max-width: var(--collapsed-width); }
+    .explore a:not(:nth-child(2)) { padding-inline: 0; }
+    #camera-project #stage { height: min(88vw, 72svh); }
+}
+/* Desktop: center the stage itself. The title and links sit in the space
+   above and below it, so their height cannot push the camera upward.
+   Keep the sticky box within the section even at the last scroll position. */
+@media (min-width: 481px) {
+    #camera-project {
+        --stage-height: min(56svh, 560px, calc(100svh - 120px));
+        margin-bottom: 0;
+    }
+    #camera-project #stage { height: var(--stage-height); }
+    .camera-pin {
+        top: calc((100svh - var(--stage-height)) / 2);
+        transform: none;
+        display: flex;
+        flex-direction: column;
+    }
+    #camera-title {
+        position: absolute;
+        bottom: 100%;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+}
+
+/* The links keep their space while hidden so the camera stays centered.
+   Change --caption-fade to adjust the duration in both directions. */
+.camera-pin .camera-caption {
+    --caption-fade: 400ms;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--caption-fade) ease, visibility 0s var(--caption-fade);
+}
+.camera-pin.is-exploded .camera-caption {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .camera-pin .camera-caption { --caption-fade: 0s; }
+}
+.title h3{
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+.title a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--panel);
+    color: var(--ink);
+}
+.title a:hover{
+    animation: hover1 0.1s ease-in-out reverse;
+}
+@keyframes hover1{
+    from{
+        transform: translateY(0px);
+    }
+    to{
+        transform: translatex(5px);
+    }
+}
+/* RESET */
+
+.spacing1 { position: absolute; left: 50%; transform: translate(-50%, 0%); margin: 0; padding: 0; }
+.spacecontainer { display: flex; width: 80%; left: 50%; transform: translateX(-50%); flex-direction: column; position: absolute; padding-top: 100px; }
+.spacecontainer div { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+/* NAV */
+.container1 ul { display: flex; justify-content: center; gap: 30px; list-style: none; padding: 20px; }
+.container1 a { text-decoration: none; color: black; font-weight: bold; }
+/* TITLE */
+.container2 { display: flex; justify-content: center; margin-top: 20px; }
+.BigP { font-size: clamp(4rem, 8vw, 12rem); }
+.hitbox.r1-hit { z-index: 1; }
+.hitbox.r2-hit { z-index: 2; }
+.hitbox.r3-hit { z-index: 4; }
+.hitbox.r4-hit { z-index: 3; }
+/* SUBTITLE */
+.container3 ul { display: flex; justify-content: center; gap: 30px; list-style: none; margin-bottom: 40px; }
+body { margin-bottom: 0; }
+/* RECORDS. The link targets this whole section so the crate lands at the center. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+#portfolio {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0;
+}
+.scene {
+    /* All layers share the same square. Leave room for a raised sleeve on short screens. */
+    width: min(84vw, 56svh, 420px);
+    aspect-ratio: 1;
+    position: relative;
+    isolation: isolate;
+    transform: translateY(-3%);
+}
+/* The two shadows follow the base of the crate, including the angled right edge. */
+.scene::before, .scene::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    left: 22%;
+    top: 68%;
+    width: 55%;
+    height: 33%;
+    transform-origin: top left;
+    transform: matrix(1,.24,-1.04,.35,.0,0);
+    background: #35261e;
+}
+.scene::before { top: 63%; left: 38%; opacity: .38; filter: blur(9px); }
+.scene::after { top: 65%; left: 39%; opacity: .20; filter: blur(24px); }
+.scene { filter: drop-shadow(0 5px 5px rgb(40 25 14 / 10%)); }
+.box { pointer-events: none; position: absolute; inset: 0; width: 100%; }
+.front { z-index: 10; }
+.side { z-index: 5; }
+.back { z-index: 0; }
+/* Width, offsets and lift scale with the scene, including each link's hit area. */
+.hitbox { position: absolute; width: 50%; aspect-ratio: 1; }
+.r1-hit { top: 14%; right: 17%; }
+.r2-hit { top: 15%; right: 23%; }
+.r3-hit { top: 17%; right: 35%; }
+.r4-hit { top: 16%; right: 29%; }
+.record {
+    border-radius: 5%;
+    position: absolute;
+    width: 100%;
+    height: auto;
+    left: 0;
+    transform: skewY(10deg);
+    transition: transform .4s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+}
+.r1 { top: 14%; }
+.r2 { top: 15%; }
+.r3 { top: 17%; }
+.r4 { top: 16%; }
+.hitbox:hover .record, .scene a:focus-visible .record {
+    transform: skewY(10deg) translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+    .record { transition: none; }
+}

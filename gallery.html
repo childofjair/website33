@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery · Jair</title>
+<link rel="stylesheet" href="lenses/view.css">
+<link rel="stylesheet" href="gallery/gallery.css">
+<script defer src="gallery/photos.js"></script>
+<script defer src="gallery/gallery.js"></script>
+</head>
+<body><main>
+<header><a href="index.html#portfolio">← Record box</a><a href="lense.html">My equipment ↗</a></header>
+<h1>Gallery</h1>
+<nav aria-label="Collections">
+<a href="#all">All</a><a href="#skate">Skate</a><a href="#street">Street</a><a href="#robotics">Robotics</a><a href="#next-tag">Next-Tag</a>
+</nav>
+<div id="grid"></div>
+
+<footer>
+<h2>More photos found here</h2>
+<a href="https://www.instagram.com/stories/highlights/17887141305447984/" aria-label="Open second Highlight on Instagram"><img src="gallery/highlight2.jpg" alt=""></a>
+<a href="https://www.instagram.com/stories/highlights/17899527468387373/" aria-label="Open location Highlight on Instagram"><img src="gallery/highlight3.jpg" alt=""></a>
+</footer>
+</main>
+<dialog aria-label="Photo viewer"><button id="exit" aria-label="Close">×</button>
+<img id="photo" alt=""><div id="toolbar"><button id="prev" aria-label="Previous photo">←</button>
+<span id="number" aria-live="polite"></span><a id="full" target="_blank" rel="noopener" hidden>Original ↗</a><a id="original" target="_blank" rel="noopener">Instagram ↗</a>
+<button id="next" aria-label="Next photo">→</button></div></dialog>
+</body></html>
